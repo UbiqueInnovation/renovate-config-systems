@@ -66,6 +66,19 @@
             ],
             "groupName": "Dependencies"
         },
+        // TanStack packages pin each other exactly (e.g. react-start on react-router), so they must
+        // update together; otherwise two router versions get installed. One PR for all update types.
+        {
+            "matchManagers": [
+                "npm"
+            ],
+            "matchPackageNames": [
+                "@tanstack/**"
+            ],
+            "groupName": "TanStack packages",
+            "separateMajorMinor": false,
+            "separateMinorPatch": false
+        },
         // Some of our own actions have no need to be updated often, so we allow larger abandonmentThreshold
         {
             "matchManagers": [
